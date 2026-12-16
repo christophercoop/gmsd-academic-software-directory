@@ -168,13 +168,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1.25rem 2
  </table></div>
 </section>
 
-<section aria-labelledby="glance">
- <h2 id="glance">Programs at a Glance</h2>
- <div class="charts">
-  <div><h3>Programs by Subject Area</h3><div id="chartSubj"></div></div>
-  <div><h3>Programs by Standards Alignment</h3><div id="chartAlign"></div></div>
- </div>
-</section>
 </main>
 <footer>Germantown Municipal School District · <a href="https://www.gmsdk12.org" target="_blank" rel="noopener noreferrer">gmsdk12.org</a></footer>
 
@@ -212,15 +205,7 @@ var PROGRAMS = [{"n":"aimswebPlus","u":"https://www.pearsonassessments.com/en-us
   $("tbl").hidden=list.length===0;$("empty").hidden=list.length!==0}
  ["q","subj","grade","align"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",render)});
  $("reset").addEventListener("click",function(){$("q").value="";$("subj").value=ALL;$("grade").value=ALLG;$("align").value=ALL;render()});
- function chart(id,key){
-  var m={};PROGRAMS.forEach(function(p){m[p[key]]=(m[p[key]]||0)+1});
-  var arr=Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])});
-  var max=arr[0][1],box=$(id);
-  arr.forEach(function(r){
-   var row=el("div",{"class":"bar"});row.appendChild(el("div",{"class":"lab"},r[0]));
-   var tr=el("div",{"class":"track"});var f=el("div",{"class":"fill"});f.style.width=(r[1]/max*100)+"%";tr.appendChild(f);row.appendChild(tr);
-   row.appendChild(el("div",{"class":"n"},String(r[1])));box.appendChild(row)})}
- chart("chartSubj","s");chart("chartAlign","a");render();
+ render();
 })();
 </script>
 </body>
